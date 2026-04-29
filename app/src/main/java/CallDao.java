@@ -1,26 +1,35 @@
-package com.example.callaccounting;
+package com.phone.app;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
+
 import java.util.List;
 
 @Dao
 public interface CallDao {
+
     @Insert
-    void insert(Call call);
+    void insert(Call c);
 
     @Update
-    void update(Call call);
+    void update(Call c);
 
     @Delete
-    void delete(Call call);
+    void delete(Call c);
 
+    @Transaction
     @Query("SELECT * FROM calls ORDER BY date DESC")
-    List<Call> getAll();
+    LiveData<List<CallWithDetails>> getAllWithDetails();
 
-    @Query("SELECT * FROM calls WHERE abonentId = :abonentId ORDER BY date DESC")
-    List<Call> getByAbonent(int abonentId);
+    @Query("SELECT * FROM calls WHERE id = :id")
+    Call getById(long id);
+
+    @Transaction
+    @Query("SELECT * FROM calls WHERE id = :id")
+    CallWithDetails getByIdWithDetails(long id);
 }

@@ -1,26 +1,23 @@
-package com.example.callaccounting;
+package com.phone.app;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "cities")
 public class City {
+
     @PrimaryKey(autoGenerate = true)
-    public int id;
+    public long id;
+
     public String name;
-    public double dayTariff;
-    public double nightTariff;
+    public double dayRate;
+    public double nightRate;
 
     public City() {}
 
-    public City(String name, double dayTariff, double nightTariff) {
+    public City(String name, double dayRate, double nightRate) {
         this.name = name;
-        this.dayTariff = dayTariff;
-        this.nightTariff = nightTariff;
-    }
-
-    @Override
-    public String toString() {
-        return name;
+        this.dayRate = dayRate;
+        this.nightRate = nightRate;
     }
 }

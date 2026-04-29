@@ -1,24 +1,31 @@
-package com.example.callaccounting;
+package com.phone.app;
+
+import android.content.Context;
 
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
-import android.content.Context;
 
-@Database(entities = {Abonent.class, City.class, Call.class}, version = 1, exportSchema = false)
+@Database(entities = {Subscriber.class, City.class, Call.class}, version = 1, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
-    public abstract AbonentDao abonentDao();
+
+    private static volatile AppDatabase instance;
+
+    public abstract SubscriberDao subscriberDao();
     public abstract CityDao cityDao();
     public abstract CallDao callDao();
 
-    private static AppDatabase instance;
-
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {
-            instance = Room.databaseBuilder(context.getApplicationContext(),
-                            AppDatabase.class, "call_accounting.db")
-                    .allowMainThreadQueries()
-                    .build();
+            synchronized (AppDatabase.class) {
+                if (instance == null) {
+                    instance = Room.databaseBuilder(
+                            context.getApplicationContext(),
+                            AppDatabase.class,
+                            "phone_db"
+                    ).build();
+                }
+            }
         }
         return instance;
     }

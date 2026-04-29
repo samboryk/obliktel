@@ -1,8 +1,12 @@
-package com.example.callaccounting;
+package com.phone.app;
 
+import android.content.Intent;
 import android.os.Bundle;
+
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import androidx.cardview.widget.CardView;
+
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -11,36 +15,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
 
-        if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.fragment_container, new AbonentsFragment())
-                    .commit();
-        }
+        CardView cardSubscribers = findViewById(R.id.cardSubscribers);
+        CardView cardCities = findViewById(R.id.cardCities);
+        CardView cardCalls = findViewById(R.id.cardCalls);
 
-        bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-
-            if (id == R.id.nav_abonents) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new AbonentsFragment())
-                        .commit();
-                return true;
-            }
-            else if (id == R.id.nav_cities) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new CitiesFragment())
-                        .commit();
-                return true;
-            }
-            else if (id == R.id.nav_calls) {
-                getSupportFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new CallsFragment())
-                        .commit();
-                return true;
-            }
-            return false;
-        });
+        cardSubscribers.setOnClickListener(v -> startActivity(new Intent(this, SubscribersListActivity.class)));
+        cardCities.setOnClickListener(v -> startActivity(new Intent(this, CitiesListActivity.class)));
+        cardCalls.setOnClickListener(v -> startActivity(new Intent(this, CallsListActivity.class)));
     }
 }
